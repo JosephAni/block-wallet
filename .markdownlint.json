@@ -1,0 +1,12 @@
+{
+  "MD012": {
+    "maximum": 2
+  },
+  "MD031": false,
+  "MD032": false,
+  "MD036": false,
+  "MD040": {
+    "allowed_languages": ["text", "typescript", "javascript", "json", "bash", "sh"]
+  }
+}
+
