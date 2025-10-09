@@ -1,0 +1,9 @@
+declare module "@airgap/beacon-sdk";
+declare module "@rarible/connector-mew";
+declare module "@rarible/connector-beacon";
+declare module "@rarible/connector-torus";
+declare module "@rarible/connector-walletlink";
+declare module "@rarible/connector-walletconnect";
+declare module "@rarible/connector-phantom";
+declare module "@rarible/connector-solflare";
+declare module "@rarible/connector-immutablex";
