@@ -228,7 +228,7 @@ For issues and questions, please open an issue on GitHub.
 
 ---
 
-## Built with ❤️ by a Senior UX/UI Blockchain Developer
+## Built with ❤️ by [Joseph Ani UX/UI Blockchain Developer
 
 ### Making Web3 accessible and beautiful for everyone
 # block-wallet
