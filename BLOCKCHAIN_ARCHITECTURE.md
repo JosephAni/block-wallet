@@ -42,7 +42,7 @@
 
 ### High-Level Architecture
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │                    User Interface Layer                      │
 │    (React Components: Wallet, Marketplace, Mining)           │
@@ -76,7 +76,7 @@
 │  • WalletLink     │    └───────────────────┘
 │  • FCL (Flow)     │
 └───────────────────┘
-```
+```text
 
 ### Core Architecture Principles
 
@@ -114,7 +114,7 @@ const ethereumRpcMap: Record<number, string> = {
   137: "https://polygon-rpc.com",
   80001: "https://rpc-mumbai.matic.today"
 }
-```
+```text
 
 **Supported Wallets:**
 - MetaMask (Injected Web3)
@@ -142,7 +142,7 @@ const solflareConnect = mapSolanaWallet(
     network: environment === "prod" ? "mainnet-beta" : "devnet"
   })
 )
-```
+```text
 
 #### 3. **Flow Blockchain**
 
@@ -169,7 +169,7 @@ const fcl = mapFlowWallet(
     applicationIcon: "https://rarible.com/favicon.png"
   })
 )
-```
+```text
 
 ### Environment-Based Chain Selection
 
@@ -191,7 +191,7 @@ function environmentToEthereumChainId(
       return 4  // Rinkeby Testnet
   }
 }
-```
+```text
 
 ---
 
@@ -214,7 +214,7 @@ export interface IConnectorContext {
   sdk?: IRaribleSdk
   walletAddress?: string
 }
-```
+```text
 
 **Responsibilities:**
 - Creates and maintains the connector instance
@@ -242,7 +242,7 @@ useEffect(() => {
   )
   return () => subscription.unsubscribe()
 }, [])
-```
+```text
 
 **2. Connector Setup & Configuration**
 
@@ -259,7 +259,7 @@ const connector = Connector
   .add(phantomConnect)               // Add: Phantom (Solana)
   .add(solflareConnect)              // Add: Solflare (Solana)
   .add(torus)                        // Add: Torus (conditional)
-```
+```text
 
 **3. Wallet Mapping Functions**
 
@@ -280,7 +280,7 @@ const phantomConnect = mapSolanaWallet(
 const fcl = mapFlowWallet(
   new FclConnectionProvider({...})
 )
-```
+```text
 
 ### Connection State Management
 
@@ -293,7 +293,7 @@ type ConnectionStatus =
   | 'connecting'        // Connection in progress
   | 'connected'         // Wallet successfully connected
   | 'failed'            // Connection failed
-```
+```text
 
 **State Persistence:**
 ```typescript
@@ -306,13 +306,13 @@ const state: IConnectorStateProvider = {
     localStorage.setItem("saved_provider", value || "")
   }
 }
-```
+```text
 
 This enables **automatic reconnection** when users return to the app.
 
 ### Wallet Connection Flow
 
-```
+```text
 ┌──────────────────────────────────────────────────────────────┐
 │  User clicks "Connect Wallet"                                │
 └────────────────────┬─────────────────────────────────────────┘
@@ -351,7 +351,7 @@ This enables **automatic reconnection** when users return to the app.
 │  • Enable blockchain interactions                            │
 │  • Fetch user balances                                       │
 └──────────────────────────────────────────────────────────────┘
-```
+```text
 
 ---
 
@@ -378,7 +378,7 @@ const sdkInstance = createRaribleSdk(
   wallet,              // Wallet instance from connector
   environment          // "prod" | "dev" | "staging" | "e2e"
 )
-```
+```text
 
 ### SDK Capabilities
 
@@ -402,7 +402,7 @@ const buyResult = await sdk.order.buy({
   orderId: "0x...",
   amount: 1
 })
-```
+```text
 
 **2. Token Balance Queries**
 
@@ -412,7 +412,7 @@ const balances = await sdk.balances.getBalance(
   userAddress,
   blockchain
 )
-```
+```text
 
 **3. Transaction Management**
 
@@ -426,7 +426,7 @@ const { hash } = await sdk.nft.mint({
 
 // Wait for confirmation
 await sdk.ethereum.waitForTransaction(hash)
-```
+```text
 
 ### Current Implementation Status
 
@@ -458,7 +458,7 @@ useEffect(() => {
       .then(items => setNFTs(items))
   }
 }, [connection?.sdk])
-```
+```text
 
 ---
 
@@ -466,7 +466,7 @@ useEffect(() => {
 
 ### Application State Architecture
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │                  Application State Tree                      │
 └─────────────────────────────────────────────────────────────┘
@@ -497,7 +497,7 @@ useEffect(() => {
     ├── miningActive: boolean
     ├── hashRate: number
     └── earnings: string
-```
+```text
 
 ### State Flow Patterns
 
@@ -516,7 +516,7 @@ Context.Provider value update
 useContext(ConnectorContext) (Components)
   ↓
 UI Re-render
-```
+```text
 
 **2. Blockchain Interaction Flow**
 
@@ -538,7 +538,7 @@ Transaction Hash Returned
 Wait for Confirmation
   ↓
 Update UI with Result
-```
+```text
 
 ---
 
@@ -562,7 +562,7 @@ JSON-RPC Communication
 Blockchain Network (Ethereum, Polygon, etc.)
   ↓
 Smart Contract Execution
-```
+```text
 
 ### Transaction Lifecycle
 
@@ -573,13 +573,13 @@ const txData = await sdk.order.buy.prepare({
   orderId: "0x...",
   amount: 1
 })
-```
+```text
 
 **2. Gas Estimation**
 ```typescript
 // Automatic gas estimation by SDK/wallet
 const estimatedGas = await provider.estimateGas(txData)
-```
+```text
 
 **3. User Approval**
 ```typescript
@@ -588,19 +588,19 @@ const estimatedGas = await provider.estimateGas(txData)
 // - Transaction details
 // - Gas fee estimate
 // - Total cost
-```
+```text
 
 **4. Transaction Broadcast**
 ```typescript
 // Signed transaction sent to network
 const tx = await wallet.sendTransaction(signedTx)
-```
+```text
 
 **5. Confirmation Waiting**
 ```typescript
 // Wait for block inclusion
 const receipt = await tx.wait(confirmations)
-```
+```text
 
 ### Security in Transaction Flow
 
@@ -646,7 +646,7 @@ const connect = async (option: ProviderOption) => {
     // Handle connection failure gracefully
   }
 }
-```
+```text
 
 **Security Features:**
 - ✅ Transaction signing happens in wallet (hardware/software isolation)
@@ -664,7 +664,7 @@ const ethereumRpcMap: Record<number, string> = {
   137: "https://polygon-rpc.com",          // Trusted endpoint
   // ...
 }
-```
+```text
 
 ### 4. State Persistence Security
 
@@ -673,7 +673,7 @@ const ethereumRpcMap: Record<number, string> = {
 // Only non-sensitive data stored
 localStorage.setItem("saved_provider", providerName)
 // NO private keys, NO transaction data, NO sensitive info
-```
+```text
 
 ### 5. Frontend Security
 
@@ -701,7 +701,7 @@ interface IConnectorContext {
 
 // Component properly types the context
 const connection = useContext(ConnectorContext)
-```
+```text
 
 **Benefits:**
 - Compile-time error detection
@@ -721,7 +721,7 @@ useEffect(() => {
   )
   return () => subscription.unsubscribe()  // Cleanup
 }, [])
-```
+```text
 
 **Benefits:**
 - Automatic state propagation
@@ -735,7 +735,7 @@ useEffect(() => {
 ```typescript
 const environment: RaribleSdkEnvironment = "development"
 // Possible values: "prod" | "dev" | "staging" | "e2e"
-```
+```text
 
 **Environment Mapping:**
 - `prod` → Mainnet (real assets)
@@ -759,7 +759,7 @@ const connect = async (option: ProviderOption) => {
     // - Fallback to alternative provider
   }
 }
-```
+```text
 
 ### 5. Component Architecture
 
@@ -777,7 +777,7 @@ Page Components (Feature-Specific)
   ├── Wallet (Connection & Balance)
   ├── Marketplace (NFT Trading)
   └── Mining (DeFi Operations)
-```
+```text
 
 ---
 
@@ -812,7 +812,7 @@ const connector = Connector.create(...)
   .add(walletProvider1)
   .add(walletProvider2)
   .add(walletProvider3)
-```
+```text
 
 ### Challenge 3: State Synchronization
 
@@ -843,7 +843,7 @@ module.exports = function override(config) {
   }
   return config
 }
-```
+```text
 
 ---
 
@@ -856,7 +856,7 @@ module.exports = function override(config) {
 // Future optimization
 const Wallet = lazy(() => import('./pages/Wallet'))
 const Marketplace = lazy(() => import('./pages/Marketplace'))
-```
+```text
 
 ### 2. Memoization
 
@@ -868,7 +868,7 @@ const cachedNFTs = useMemo(() =>
   filterNFTs(allNFTs, searchTerm), 
   [allNFTs, searchTerm]
 )
-```
+```text
 
 ### 3. SDK Instance Reuse
 
@@ -878,7 +878,7 @@ const cachedNFTs = useMemo(() =>
 const sdkInstance = s.status === "connected" 
   ? createRaribleSdk(s.connection.wallet, environment) 
   : undefined
-```
+```text
 
 ---
 
@@ -893,7 +893,7 @@ const items = await sdk.apis.item.getItemsByCollection({
   collection: "ETHEREUM:0x...",
   size: 50
 })
-```
+```text
 
 **Token Balances:**
 ```typescript
@@ -902,7 +902,7 @@ const balances = await sdk.balances.getBalance(
   userAddress,
   "ETHEREUM"
 )
-```
+```text
 
 ### 2. Transaction History
 
@@ -913,7 +913,7 @@ const transfers = await sdk.apis.activity.getActivitiesByUser({
   user: userAddress,
   type: ["TRANSFER", "MINT", "BURN"]
 })
-```
+```text
 
 ### 3. NFT Minting Interface
 
@@ -927,7 +927,7 @@ const mintResult = await sdk.nft.mint({
     value: 1000  // 10%
   }]
 })
-```
+```text
 
 ### 4. Advanced DeFi Features
 
@@ -939,7 +939,7 @@ const stakeResult = await sdk.ethereum.send({
   data: encodedStakeFunction,
   value: amountToStake
 })
-```
+```text
 
 ### 5. Multi-Signature Support
 
@@ -971,7 +971,7 @@ const stakeResult = await sdk.ethereum.send({
 // Integrate Chainlink or similar
 const ethPrice = await priceOracle.getPrice("ETH/USD")
 const tokenValue = balance * ethPrice
-```
+```text
 
 ### 9. Gas Optimization Features
 
@@ -1005,7 +1005,7 @@ it('should connect wallet when provider selected', async () => {
     expect(mockConnector.connect).toHaveBeenCalled()
   })
 })
-```
+```text
 
 ### 2. Integration Tests
 
@@ -1035,7 +1035,7 @@ yarn build
 
 # Bundle analysis
 npm run analyze
-```
+```text
 
 ### 2. Environment Variables
 
@@ -1043,7 +1043,7 @@ npm run analyze
 REACT_APP_ENVIRONMENT=prod
 REACT_APP_INFURA_KEY=your_key
 REACT_APP_ALCHEMY_KEY=your_key
-```
+```text
 
 ### 3. IPFS/Decentralized Hosting
 
@@ -1104,7 +1104,7 @@ REACT_APP_ALCHEMY_KEY=your_key
   "viem": "^2.38.0",
   "rxjs": "^7.8.2"
 }
-```
+```text
 
 ### Development Tools
 
@@ -1115,7 +1115,7 @@ REACT_APP_ALCHEMY_KEY=your_key
   "react-router-dom": "^6.21.1",
   "@testing-library/react": "^16.1.0"
 }
-```
+```text
 
 ---
 
